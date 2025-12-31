@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Dashboard - Blue Shield of California</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 m-0 p-0 font-sans">
+    <div class="flex h-screen">
+        <div id="sidebar" class="w-56 bg-white border-r border-slate-200 transition-all duration-200">
+            <div class="h-full flex flex-col">
+                <div class="p-6 border-b border-slate-200">
+                    <div class="font-semibold text-slate-900 text-sm">Blue Shield of California</div>
+                    <div class="text-xs text-slate-500 mt-1">Performance Management</div>
+                </div>
+                <nav class="flex-1 p-4">
+                    <div class="space-y-1">
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded">
+                            <span>Dashboard</span>
+                        </button>
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 rounded">
+                            <span>Employee Reviews</span>
+                        </button>
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 rounded">
+                            <span>Goals & Objectives</span>
+                        </button>
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 rounded">
+                            <span>Reports</span>
+                        </button>
+                        <button class="w-full flex items-center justify-between px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 rounded">
+                            <span>Settings</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-slate-200">
+                <div class="flex items-center justify-between px-6 h-16">
+                    <div class="flex items-center gap-3">
+                        <button id="toggleSidebar" class="p-1 hover:bg-slate-100 rounded">
+                            <svg class="w-5 h-5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <h1 class="text-lg font-semibold text-slate-900">Performance Overview</h1>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="flex items-center gap-2 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 rounded border border-slate-200">
+                            Filter
+                        </button>
+                        <button class="flex items-center gap-2 px-3 py-1.5 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded">
+                            Export
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-auto">
+                <div class="p-6 max-w-7xl">
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="p-2 bg-blue-50 rounded">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-medium text-emerald-600">+5.2%</span>
+                            </div>
+                            <div class="text-2xl font-semibold text-slate-900">88%</div>
+                            <div class="text-xs text-slate-500 mt-1">Performance Score</div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="p-2 bg-blue-50 rounded">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-medium text-emerald-600">+8.1%</span>
+                            </div>
+                            <div class="text-2xl font-semibold text-slate-900">92%</div>
+                            <div class="text-xs text-slate-500 mt-1">Team Productivity</div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="p-2 bg-blue-50 rounded">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="8" r="7"></circle>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-medium text-emerald-600">+12%</span>
+                            </div>
+                            <div class="text-2xl font-semibold text-slate-900">156</div>
+                            <div class="text-xs text-slate-500 mt-1">Goals Achieved</div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="p-2 bg-blue-50 rounded">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-medium text-emerald-600">+3.5%</span>
+                            </div>
+                            <div class="text-2xl font-semibold text-slate-900">1,247</div>
+                            <div class="text-xs text-slate-500 mt-1">Active Employees</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white border border-slate-200 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-sm font-semibold text-slate-900">Performance Trends</h2>
+                            </div>
+                            <div style="height: 220px;">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-sm font-semibold text-slate-900">Quarterly Performance</h2>
+                            </div>
+                            <div style="height: 220px;">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg">
+                        <div class="px-5 py-4 border-b border-slate-200">
+                            <h2 class="text-sm font-semibold text-slate-900">Recent Performance Reviews</h2>
+                        </div>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-slate-50">
+                                    <th class="text-left px-5 py-3 text-xs font-medium text-slate-600">Employee</th>
+                                    <th class="text-left px-5 py-3 text-xs font-medium text-slate-600">Department</th>
+                                    <th class="text-left px-5 py-3 text-xs font-medium text-slate-600">Score</th>
+                                    <th class="text-left px-5 py-3 text-xs font-medium text-slate-600">Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="px-5 py-3 text-sm text-slate-900">Sarah Johnson</td>
+                                    <td class="px-5 py-3 text-sm text-slate-600">Operations</td>
+                                    <td class="px-5 py-3 text-sm font-medium text-slate-900">92</td>
+                                    <td class="px-5 py-3">
+                                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded bg-emerald-50 text-emerald-700">Exceeds</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="px-5 py-3 text-sm text-slate-900">Michael Chen</td>
+                                    <td class="px-5 py-3 text-sm text-slate-600">Information Technology</td>
+                                    <td class="px-5 py-3 text-sm font-medium text-slate-900">88</td>
+                                    <td class="px-5 py-3">
+                                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded bg-blue-50 text-blue-700">Meets</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="px-5 py-3 text-sm text-slate-900">Emily Rodriguez</td>
+                                    <td class="px-5 py-3 text-sm text-slate-600">Human Resources</td>
+                                    <td class="px-5 py-3 text-sm font-medium text-slate-900">95</td>
+                                    <td class="px-5 py-3">
+                                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded bg-emerald-50 text-emerald-700">Exceeds</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="px-5 py-3 text-sm text-slate-900">David Kim</td>
+                                    <td class="px-5 py-3 text-sm text-slate-600">Finance</td>
+                                    <td class="px-5 py-3 text-sm font-medium text-slate-900">85</td>
+                                    <td class="px-5 py-3">
+                                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded bg-blue-50 text-blue-700">Meets</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="px-5 py-3 text-sm text-slate-900">Lisa Wang</td>
+                                    <td class="px-5 py-3 text-sm text-slate-600">Marketing</td>
+                                    <td class="px-5 py-3 text-sm font-medium text-slate-900">90</td>
+                                    <td class="px-5 py-3">
+                                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded bg-emerald-50 text-emerald-700">Exceeds</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('toggleSidebar').addEventListener('click', function() {
+            var sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('w-0');
+            sidebar.classList.toggle('w-56');
+        });
+
+        var lineCtx = document.getElementById('lineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Performance',
+                    data: [78, 82, 80, 85, 87, 89],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Goals',
+                    data: [85, 88, 86, 90, 92, 94],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'bottom' }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 70 }
+                }
+            }
+        });
+
+        var barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Performance Score',
+                    data: [80, 85, 87, 91],
+                    backgroundColor: '#2563eb',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 70 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
